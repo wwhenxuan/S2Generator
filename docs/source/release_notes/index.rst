@@ -4,6 +4,25 @@ Release notes
 Highlights for recent tags. Older tags are on the GitHub
 `Releases <https://github.com/wwhenxuan/S2Generator/releases>`_ page.
 
+0.1.0
+-----
+
+First stable release. The generators are the same as in 0.0.23;
+this version is the one to cite and the one the public documentation
+is built from.
+
+* Documentation site: cover image, acknowledgement figure, and a
+  working API contents page. :class:`~s2generator.simulator.IQSimulator`
+  and :class:`~s2generator.simulator.LowPassFilter` section headings
+  no longer collide.
+* Gallery cards show ``S²`` instead of raw ``S^2``, and long titles
+  stay inside the card. SCM example figures are loaded from the
+  repository instead of a missing ``master`` branch URL.
+* The ARIMA gallery example uses a fixed seed and does not abort the
+  docs build when residuals fail the white-noise check.
+* Docstrings for the Wiener filter, Yule–Walker solver, ARIMA ACF,
+  and ``time_series_mixup`` render as valid reStructuredText.
+
 0.0.23
 ------
 
