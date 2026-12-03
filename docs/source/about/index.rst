@@ -29,10 +29,6 @@ Papers
 * Wang et al., *Synthetic Series-Symbol Data Generation for Time Series
   Foundation Models*, NeurIPS 2025,
   `arXiv:2510.08445 <https://arxiv.org/abs/2510.08445>`_.
-* Alkhateeb, *DeepMIMO: A Generic Deep Learning Dataset for Millimeter
-  Wave and Massive MIMO Applications*,
-  `arXiv:1902.06435 <https://arxiv.org/abs/1902.06435>`_
-  (CSI excerpts used by :class:`~s2generator.simulator.IQSimulator`).
 
 Citing S2Generator
 ------------------

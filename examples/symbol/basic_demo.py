@@ -1,6 +1,6 @@
 r"""
-The Demo of :math:`S^2` Generator for Series-Symbol Data Generation
-===================================================================
+The Demo of S² Generator for Series-Symbol Data Generation
+==========================================================
 
 Time series data serves as the external manifestation of complex dynamical systems. This method aims to generate diverse complex systems represented by symbolic expressions :math:`f(\cdot)` — through unconstrained construction. It simultaneously generates excitation time series :math:`X \in \mathbb{R} ^ {M \times L}`, which are then fed into the complex systems to produce their responses :math:`Y=f(X) \in \mathbb{R} ^ {N \times L}`. Here, :math:`M`, :math:`N` and :math:`L` denote the number of input channels, output channels, and series length, respectively.
 

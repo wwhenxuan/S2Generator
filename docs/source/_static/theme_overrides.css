@@ -60,6 +60,15 @@ html[data-theme="light"] .sphx-glr-thumbcontainer:hover {
   margin: 0;
 }
 
+.sphx-glr-thumbnail-title {
+  align-self: stretch;
+  width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  text-align: center;
+  line-height: 1.25;
+}
+
 /* PyData maps card body/header to --pst-color-on-background (#9cccf8). */
 html[data-theme="light"] .bd-content .sd-card,
 html[data-theme="light"] .bd-content .sd-card .sd-card-body,

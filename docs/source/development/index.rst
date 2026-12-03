@@ -79,9 +79,10 @@ Pull requests against the default branch are also welcome.
 Acknowledge
 -----------
 
-.. image:: https://raw.githubusercontent.com/wwhenxuan/S2Generator/master/images/correspondencce.jpg?raw=true
-   :alt: correspondence
+.. image:: ../_static/correspondencce.jpg
+   :alt: Correspondence between time series, complex systems, and symbolic expressions
    :align: center
+   :width: 85%
 
 `whenxuan <https://wwhenxuan.github.io/>`_
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

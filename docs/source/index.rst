@@ -11,10 +11,10 @@ excited by a stimulus series :math:`X`, and the response
 time-series foundation models: an unrestricted symbolic system paired
 with the series that system produces.
 
-.. image:: _static/S2Generator_logo.png
+.. image:: _static/background.png
    :align: center
-   :width: 28%
-   :alt: S2Generator logo
+   :width: 100%
+   :alt: S2Generator cover
 
 Quick links
 -----------

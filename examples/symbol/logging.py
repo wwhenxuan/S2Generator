@@ -1,6 +1,6 @@
 r"""
-The logging for :math:`S^2` Generator
-=====================================
+The logging for S² Generator
+============================
 
 The core of the :math:`S^2` data generation mechanism is to randomly construct a large number of symbolic expressions (complex systems) :math:`f(\cdot)` and stimulus time series :math:`X`, and obtain the response of the complex system by inputting the stimulus into the complex system:
 

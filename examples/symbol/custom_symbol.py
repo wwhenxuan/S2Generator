@@ -1,6 +1,6 @@
 r"""
-Custom Symbolic Expression with ``CustomSymbolGenerator``
-=========================================================
+Custom Symbolic Expression
+==========================
 
 Unlike `SeriesSymbolGenerator <https://github.com/wwhenxuan/S2Generator/blob/main/s2generator/symbol/generators.py>`_, which **randomly** constructs complex systems :math:`f(\cdot)`, `CustomSymbolGenerator <https://github.com/wwhenxuan/S2Generator/blob/main/s2generator/symbol/generators.py>`_ lets you **bind a user-specified** symbolic expression and then sample excitation series :math:`X` through the excitation module to obtain the response:
 
