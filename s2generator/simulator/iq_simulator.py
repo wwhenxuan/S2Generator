@@ -30,8 +30,8 @@ class IQSimulator(object):
     """
     Convert a real time series into a complex IQ pair with a prescribed spectrum.
 
-    Motivation
-    ----------
+    Why IQ is not a Hilbert pair
+    -----------------------------
     A wireless fading coefficient is a *complex baseband* process: its I and Q
     channels are not a Hilbert pair, and its Doppler spectrum is two-sided.
     An analytic signal (one-sided spectrum) is the other common target.  The

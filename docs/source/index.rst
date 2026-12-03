@@ -7,14 +7,9 @@ Welcome to **S2Generator**, a Python library for **series–symbol**
 synthetic data. Time series are treated as the external response of a
 complex dynamical system: a symbolic expression :math:`f(\cdot)` is
 excited by a stimulus series :math:`X`, and the response
-:math:`Y = f(X)` is recorded.
-
-.. admonition:: TODO (author)
-   :class: note
-
-   Optional one-sentence product positioning under the welcome
-   paragraph (index.rst). Remove this admonition when the wording is
-   final.
+:math:`Y = f(X)` is recorded. Each sample is meant for pre-training
+time-series foundation models: an unrestricted symbolic system paired
+with the series that system produces.
 
 .. image:: _static/S2Generator_logo.png
    :align: center

@@ -6,9 +6,10 @@ TiRex-2 Synthetic Multivariate Coupling
 Curated multivariate corpora are too narrow to cover the dependency types a foundation model must handle, while **large univariate corpora are abundant**.
 The coupling pipeline therefore draws a batch of univariate series from a shared pool and **composes them on the fly** into a multivariate example with a known cross-variate structure.
 
-<p align="center">
-<img width="80%" align="middle" src="../../docs/source/_static/TiRex-2.jpg">
-</p>
+.. image:: ../../_static/TiRex-2.jpg
+   :width: 80%
+   :align: center
+   :alt: TiRex-2 coupling
 
 Why couple univariate series?
 -----------------------------

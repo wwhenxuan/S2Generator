@@ -5,9 +5,10 @@ TiRex-2 Coupling on Real Time Series
 ``CouplingPipeline.generate`` always draws a **synthetic GP** univariate pool.
 The paper's pre-training protocol is broader: Appendix E samples univariate series from a mixed corpus (Chronos real data :math:`\sim` 30M, GP synthetics :math:`\sim` 15M, GIFT-Eval :math:`\sim` 2.5M), z-score normalises them, then passes the batch through the same coupling mechanisms.
 
-<p align="center">
-<img width="80%" align="middle" src="../../docs/source/_static/TiRex-2.jpg">
-</p>
+.. image:: ../../_static/TiRex-2.jpg
+   :width: 80%
+   :align: center
+   :alt: TiRex-2 coupling on real series
 
 This notebook uses the **existing-series entry** ``CouplingPipeline.__call__(rng, series)`` on bundled 4096-step slices of public forecasting datasets, and measures how coupling **changes cross-channel correlation**.
 

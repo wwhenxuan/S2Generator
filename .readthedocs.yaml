@@ -1,8 +1,8 @@
 # Read the Docs configuration file for Sphinx projects
 # See https://docs.readthedocs.io/en/stable/config-file/v2.html for details
 #
-# TODO (author): connect this repository to a Read the Docs project and
-# confirm the Python version / gallery-cache release if examples time out.
+# Import the GitHub repository on readthedocs.org to publish this config.
+# If the gallery times out there, pin a gallery-cache release.
 
 version: 2
 

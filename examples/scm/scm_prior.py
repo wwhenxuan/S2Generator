@@ -16,21 +16,22 @@ The paper's design goal is to *maximize the breadth of possible datasets while c
 
 #. **Sample hyperparameters.** Draw the table size — number of rows :math:`N`, observed features :math:`P`, and (optionally) classes :math:`C` — together with graph-related knobs.
 #. **Sample a DAG.** A directed acyclic graph :math:`G=(V,E)` is drawn with one of several graph algorithms (chain, fork, collider, random, scale-free, bipartite). In parallel, an i.i.d. noise process :math:`\varepsilon_i` is assigned to every node.
-#. **Compute the SCM.** Root (exogenous) nodes are filled with noise. Remaining nodes are evaluated in topological order by combining their parents and adding their own noise,
+#. **Compute the SCM.** Root (exogenous) nodes are filled with noise. Remaining nodes are evaluated in topological order by combining their parents and adding their own noise:
 
+   .. math::
 
-.. math::
-
-   X_i = f_i\bigl(\mathrm{pa}(X_i)\bigr) + \varepsilon_i.
+      X_i = f_i\bigl(\mathrm{pa}(X_i)\bigr) + \varepsilon_i
 
    The map :math:`f_i` is a randomly chosen combiner (linear, MLP, polynomial, ...) composed with an activation.
 #. **Extract the dataset.** A subset of nodes becomes the observed feature matrix :math:`X`; one node is reserved as the target :math:`Y`; the rest stay **hidden**. Hidden nodes still influence :math:`X` and :math:`Y`, so the observed table is only a partial view of the causal system.
 #. **Post-process.** Observational transforms (outliers, missing values, per-column scale/shift, quantile binning into categoricals) make the table look less like a clean simulation.
 
-<p align="center">
-<img width="75%" align="middle" src="../../docs/source/_static/TabPFN.jpg">
-</p>
-<p align="center"><em>Figure 9 of TabPFN-3: sample hyperparameters, sample DAG, compute the SCM in topological order, extract :math:`X` / :math:`Y` / hidden nodes, then post-process into a synthetic table.</em></p>
+.. figure:: ../../_static/TabPFN.jpg
+   :width: 75%
+   :align: center
+   :alt: TabPFN-3 SCM prior procedure
+
+   Figure 9 of TabPFN-3: sample hyperparameters, sample a DAG, compute the SCM in topological order, extract :math:`X` / :math:`Y` / hidden nodes, then post-process into a synthetic table.
 
 Reference: Prior Labs Team (2026). *TabPFN-3: Technical Report*. `arXiv:2605.13986 <https://arxiv.org/abs/2605.13986>`_.
 """

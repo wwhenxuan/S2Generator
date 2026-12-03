@@ -18,6 +18,23 @@ Implementation lives under ``s2generator/``:
 Tests live in ``tests/``.  Gallery examples live in ``examples/`` as
 **Python files**, not notebooks.
 
+Documentation site
+------------------
+
+Build the HTML locally from the repository root:
+
+.. code-block:: bash
+
+   pip install -e .
+   pip install -r docs/requirements.txt
+   sphinx-build -b html docs/source docs/build/html
+
+``.readthedocs.yaml`` targets Read the Docs (Ubuntu 24.04, Python 3.10).
+Import this repository on `readthedocs.org <https://readthedocs.org/dashboard/>`_
+to publish ``https://s2generator.readthedocs.io/``. Until that project
+exists, local builds leave the version switcher off and the logo links
+to the home page of the current build.
+
 Gallery examples
 ----------------
 

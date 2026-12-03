@@ -178,83 +178,18 @@ R = toeplitz(acf_vals[:filter_order])
 R
 
 # %%
-# Next, we will solve for the parameters of the Wiener filter based on the constructed autocorrelation matrix and use these parameters to generate new time series data.
+# Next, solve the Wiener-filter coefficients from this autocorrelation matrix.
+# The Yule–Walker system used here is the autoregressive special case of the
+# Wiener–Hopf equation. With lag-:math:`k` autocorrelation :math:`r(k)` and
+# coefficients :math:`a_i`,
 #
-# The specific solution method is the matrix form of the Wiener-Hough equation mentioned above. However, in this notebook, we simplify it by using the Yule-Walker equation to solve for the parameters of the AR model. Generally, the modified Yule-Walker equation can be seen as a special case of the Wiener-Hough equation, suitable for parameter estimation of AR models. The specific functional form is shown below:
+# .. math::
 #
-# ~~~python
-# def yule_walker(A: np.ndarray) -> Tuple[np.ndarray, Union[float, np.ndarray]]:
-#     """
-#     Solving the Yule-Walker equations yields the parameters of the AR model.
+#    r(0) + r(1)\,a_1 + \cdots + r(n)\,a_n = \sigma^2,
 #
-#     The Yule-Walker equations can be expressed in matrix form as::
-#
-#     r(0)*1 + r(1)*a[1] + r(2)*a[2] + ... + r(n)*a[n]       = σ²
-#     r(1)*1 + r(0)*a[1] + r(1)*a[2] + ... + r(n-1)*a[n]     = 0
-#     r(2)*1 + r(1)*a[1] + r(0)*a[2] + ... + r(n-2)*a[n]     = 0
-#     ...
-#     r(n-1)*1 + r(n-2)*a[1] + r(n-3)*a[2] + ... + r(1)*a[n] = 0
-#     r(n)*1 + r(n-1)*a[1] + r(n-2)*a[2] + ... + r(0)*a[n]   = 0
-#
-#     Where r(k) is the value of the autocorrelation function at lag k,
-#     a[i] are the coefficients of the AR model, and σ² is the variance of the noise.
-#
-#     This equation can be derived based on the orthogonality principle,
-#     representing the relationship between the parameters of the AR model and the autocorrelation function of the sequence.
-#
-#     :param A: The matrix representing the Yule-Walker equations, where the first row corresponds to the equation for σ² and the subsequent rows correspond to the equations for a1~an.
-#
-#     :return: A tuple containing the vector of AR coefficients (a1~an) and the variance of the noise (σ²).
-#     """
-#
-# Check if A is a ndarray and has the correct shape
-# =================================================
-#
-#     if not isinstance(A, np.ndarray):
-#         raise ValueError("Input A must be a numpy array.")
-#     if A.shape[0] < 2 or A.shape[1] < 2:
-#         raise ValueError(
-#             "Input A must have at least 2 rows and 2 columns to solve for a1~an and σ²."
-#         )
-#
-# Check if the matrix A is square
-# ===============================
-#
-#     if A.shape[0] != A.shape[1]:
-#         raise ValueError("Input A must be a square matrix.")
-#
-# Solve for the coefficients using the equations from the second line onwards.
-# ============================================================================
-#
-#     B = A[1:, 1:]  # Extracting the coefficient matrix
-#     c = -A[1:, 0]  # Extract the constant term and take its negative.
-#
-#     try:
-#
-# Solve for a1~an
-# ===============
-#
-#         a = np.linalg.solve(B, c)
-#
-#     except np.linalg.LinAlgError as e:
-#         print(f"Solution failed: {e}")
-#         print(
-#             "Reason: Matrix B is not invertible, and therefore cannot uniquely determine a1~an."
-#         )
-#
-# If B is not invertible, we can use least squares to find an approximate solution.
-# =================================================================================
-#
-#         a = np.linalg.lstsq(B, c, rcond=None)[0]
-#
-# Solve for σ² using the first line of the equations
-# ==================================================
-#
-#     x = np.hstack([1, a])  # Construct the x vector
-#     sigma_sq = np.dot(A[0], x)
-#
-#     return x, sigma_sq
-# ~~~
+# and the remaining rows are zero so that the residual is orthogonal to the
+# lagged series. :func:`s2generator.utils.yule_walker` returns the coefficient
+# vector (with :math:`a_0 = 1`) and the driving-noise variance :math:`\sigma^2`.
 
 # The filter coefficients and noise variance are obtained by solving the Yule-Walker equation.
 coeffs, sigma_sq = yule_walker(A=R)

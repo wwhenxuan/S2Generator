@@ -5,9 +5,10 @@ CauKer: Causal-Kernel Synthetic Time Series
 `CauKer <https://arxiv.org/abs/2508.02879>`_ (Xie et al., 2025) generates **synthetic multivariate time series** for **classification pre-training** of time-series foundation models (TSFMs).
 It couples a **Gaussian Process (GP) kernel bank** with a **Structural Causal Model (SCM)** so that generated series carry controllable causal structure and diverse temporal patterns.
 
-<p align="center">
-<img width="70%" align="middle" src="../../docs/source/_static/CauKer.jpg">
-</p>
+.. image:: ../../_static/CauKer.jpg
+   :width: 70%
+   :align: center
+   :alt: CauKer pipeline
 
 Motivation
 ----------

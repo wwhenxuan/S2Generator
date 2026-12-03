@@ -1,13 +1,16 @@
 Release notes
 =============
 
-.. admonition:: TODO (author)
-   :class: note
+Highlights for recent tags. Older tags are on the GitHub
+`Releases <https://github.com/wwhenxuan/S2Generator/releases>`_ page.
 
-   Wire ``sphinx-github-changelog`` once a GitHub token is available
-   in the Read the Docs / local Sphinx environment
-   (``SPHINX_GITHUB_CHANGELOG_TOKEN``).  Until then this page lists
-   highlights by hand.  Search ``TODO (author)`` to find this block.
+0.0.23
+------
+
+* ``s2generator.utils`` was reorganised, with matching unit tests.
+* Forecastability tools: ForeCA, slow feature analysis, spectral
+  entropy, and omega.
+* Gallery sources are Python scripts executed by Sphinx-Gallery.
 
 0.0.22
 ------
@@ -18,10 +21,16 @@ Release notes
 * Documentation rebuilt on the PyData Sphinx theme with Sphinx-Gallery
   examples.
 
+0.0.21
+------
+
+* ``HammersteinWienerSimulator``: a Wiener filter with static
+  input and output maps, plus a gallery example.
+* Intrinsic-mode-function coupling fix.
+* ARIMA simulator random-state handling fix.
+
 Earlier
 -------
 
-See the GitHub
-`Releases <https://github.com/wwhenxuan/S2Generator/releases>`_ page
-for tagged versions, including the NeurIPS 2025 series–symbol paper
-announcement.
+Tags from 0.0.2 through 0.0.20 are on GitHub Releases, including the
+NeurIPS 2025 series–symbol paper announcement.

@@ -546,9 +546,8 @@ def time_series_mixup(a: np.ndarray, b: np.ndarray, alpha: float = 0.7) -> np.nd
 
     :param a: First input time series, a 1D numpy array.
     :param b: Second input time series, a 1D numpy array of the same length as a.
-    :param alpha: The mixing parameter that controls the weight of each time series in the mixup,
-    default is 0.7. A value of alpha close to 1 gives more weight to the first time series (a),
-    while a value close to 0 gives more weight to the second time series (b).
+    :param alpha: Mixing weight in ``[0, 1]`` (default ``0.7``).
+        Values near 1 keep more of ``a``; values near 0 keep more of ``b``.
 
     :return: Mixed time series, a 1D numpy array of the same length as the input series.
     """

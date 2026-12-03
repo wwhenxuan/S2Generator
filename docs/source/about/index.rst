@@ -41,30 +41,25 @@ Cite the NeurIPS paper above when a result depends on the series–symbol
 generator.  For the software itself, name the GitHub repository and the
 **version you actually ran**:
 
-.. code-block:: text
+The snippet matches this documentation (|version|).
+
+.. parsed-literal::
 
    @software{s2generator,
      author  = {{S2Generator developers}},
      title   = {{S2Generator}: series-symbol data generation in {Python}},
      url     = {https://github.com/wwhenxuan/S2Generator},
-     version = {X.Y.Z},
+     version = {|version|},
    }
-
-.. admonition:: TODO (author)
-   :class: note
-
-   Replace ``X.Y.Z`` in the ``@software`` snippet with the version you
-   want advertised, or point to a JOSS / software paper if one appears.
 
 Developers
 ----------
 
-.. admonition:: TODO (author)
-   :class: note
+* `Wenxuan Wang <https://wwhenxuan.github.io/>`_ (whenxuan) — maintainer.
+* johnfan12 — co-author.
+* `Rezhe Wang <https://github.com/changewam>`_ (changewam) — documentation.
 
-   Add the public developers list (name, role, homepage) here.  The
-   narrative acknowledgements currently live on
-   :doc:`../development/index`.
+Longer thanks are on :doc:`../development/index`.
 
 Related projects
 ----------------
@@ -73,11 +68,9 @@ Related projects
   pre-trained on :math:`S^2` data.
 * `PySDKit <https://github.com/wwhenxuan/PySDKit>`_ — signal
   decomposition toolkit that shares this documentation theme.
-
-.. admonition:: TODO (author)
-   :class: note
-
-   Add any further related projects or organisation links here.
+* `DeepMIMO <https://arxiv.org/abs/1902.06435>`_ — millimeter-wave
+  channel set behind the packaged CSI subset used by
+  :class:`~s2generator.simulator.IQSimulator`.
 
 License
 -------

@@ -408,10 +408,7 @@ class ARIMASimulator(object):
         :param nlags: Number of lags to return autocorrelation for. If not provided, uses min(10 * np.log10(nobs), nobs - 1). The returned value includes lag 0 (ie., 1) so size of the acf vector is (nlags + 1,).
         :param qstat: If True, returns the Ljung-Box q statistic for each autocorrelation coefficient. See q_stat for more information.
         :param fft: If True, computes the ACF via FFT.
-        :param missing: A string in [“none”, “raise”, “conservative”, “drop”] specifying how the NaNs are to be treated. “none” performs no checks.
-                        “raise” raises an exception if NaN values are found. “drop” removes the missing observations and then estimates the autocovariances treating the non-missing as contiguous.
-                        “conservative” computes the autocovariance using nan-ops so that nans are removed when computing the mean and cross-products that are used to estimate the autocovariance.
-                         When using “conservative”, n is set to the number of non-missing observations.
+        :param missing: How NaNs are treated: ``"none"`` (no checks), ``"raise"``, ``"drop"`` (drop gaps and treat the rest as contiguous), or ``"conservative"`` (nan-aware mean and cross-products; the sample size is the number of finite observations).
 
         :return: The autocorrelation function values.
         """

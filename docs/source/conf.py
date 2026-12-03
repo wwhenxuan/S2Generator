@@ -105,11 +105,17 @@ html_static_path = ["_static"]
 
 html_css_files = ["theme_overrides.css", "custom.css"]
 
-# TODO (author): point these at the live Read the Docs project once it exists.
+# Public host from .readthedocs.yaml. The project is not imported on
+# Read the Docs yet, so local builds skip the version switcher instead of
+# requesting that host. The logo links to this build's own home page.
+_on_rtd = os.environ.get("READTHEDOCS") == "True"
 _switcher_json = (
     "https://s2generator.readthedocs.io/en/latest/_static/version_switcher.json"
 )
 _version_match = os.environ.get("READTHEDOCS_VERSION") or "latest"
+_navbar_end = ["theme-switcher", "navbar-icon-links"]
+if _on_rtd:
+    _navbar_end.insert(0, "version-switcher")
 
 html_theme_options = {
     "announcement": "",
@@ -118,15 +124,9 @@ html_theme_options = {
         "image_dark": "_static/S2Generator_logo.png",
         "text": "S2Generator",
         "alt_text": "S2Generator",
-        # TODO (author): replace with the live Read the Docs URL.
-        "link": "https://s2generator.readthedocs.io/",
     },
-    "switcher": {
-        "json_url": _switcher_json,
-        "version_match": _version_match,
-    },
-    "check_switcher": False,
-    "show_version_warning_banner": True,
+    "check_switcher": _on_rtd,
+    "show_version_warning_banner": _on_rtd,
     "header_links_before_dropdown": 6,
     "icon_links": [
         {
@@ -145,7 +145,7 @@ html_theme_options = {
     "navbar_align": "content",
     "navbar_start": ["navbar-logo"],
     "navbar_center": ["navbar-nav"],
-    "navbar_end": ["version-switcher", "theme-switcher", "navbar-icon-links"],
+    "navbar_end": _navbar_end,
     "secondary_sidebar_items": {
         "**": ["page-toc", "sourcelink"],
     },
@@ -159,6 +159,11 @@ html_theme_options = {
     "show_nav_level": 1,
     "back_to_top_button": True,
 }
+if _on_rtd:
+    html_theme_options["switcher"] = {
+        "json_url": _switcher_json,
+        "version_match": _version_match,
+    }
 
 remove_from_toctrees = []
 

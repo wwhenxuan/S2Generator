@@ -62,9 +62,10 @@ This notebook will introduce how to generate time series data through ARIMA mode
 #
 #    H(z) = \frac{B(z)}{A(z)} = \frac{1 + b_1 z^{-1} + b_2 z^{-2} + \cdots + b_q z^{-q}}{1 + a_1 z^{-1} + a_2 z^{-2} + \cdots + a_p z^{-p}}.
 #
-# <p align="center">
-# <img width="50%" align="middle" src="https://raw.githubusercontent.com/wwhenxuan/S2Generator/master/docs/source/_static/arma_linear_system.jpg?raw=true">
-# </p>
+# .. image:: ../../_static/arma_linear_system.jpg
+#    :width: 50%
+#    :align: center
+#    :alt: ARMA linear system
 #
 # This model can be regarded as a simple learnable adaptive filter, which transforms the input white noise sequence into time series data highly similar to the fitted data in terms of statistical properties.
 # To be precise, according to the principle of power spectrum estimation, this filter converts the input white noise signal into time series data with the same power spectral density (PSD) as the fitted data.
@@ -89,7 +90,9 @@ from matplotlib import pyplot as plt
 from s2generator.simulator import ARIMASimulator
 from s2generator.utils import generate_arma_samples, generate_nonstationary_sine
 
-# Generating non-stationary samples
+# Generating non-stationary samples. Seed the global generator used by
+# ``generate_nonstationary_sine`` so the gallery figure is stable.
+np.random.seed(0)
 num_samples = 5
 seq_length = 512
 target_freq = 4.0
@@ -116,8 +119,11 @@ plt.plot(nonstationary_samples[0], color="royalblue")
 #
 # Since we need to perform a hyperparameter search (order determination) on the ARIMA model based on specific input data, the following code will take some time to execute.
 
-# Instantiate the ARIMA simulator
-simulator = ARIMASimulator(max_p=5, max_d=2, max_q=5)
+# Residual whiteness depends on the draw. Keep the gallery running when the
+# Ljung-Box check is borderline; ``not_white_alarm=True`` would raise instead.
+simulator = ARIMASimulator(
+    max_p=5, max_d=2, max_q=5, not_white_alarm=False, random_state=0
+)
 
 # Fit the model; FIXME: consider adding a progress bar during fitting
 simulator.fit(time_series=nonstationary_samples, select_order=True)

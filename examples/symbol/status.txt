@@ -1,0 +1,58 @@
+Basic Config of The S2Generator:
+  mixed_distribution:  0.1                 autoregressive_moving_average: 0.2                 
+  forecast_pfn:        0.35                kernel_synth:        0.25                
+  intrinsic_mode_function: 0.1                 
+  Min Binary Operator: 0                   Max Binary Operator: 1                   
+  Min Unary Operator:  0                   Max Unary Operator:  5                   
+  Max Trials:          64                  Solve Diff           0                   
+  Probability Random:  0.25                Probability Const:   0.25                
+
+Generation Config of The S2Generator:
+  Time Series Length:  256                   Max Trials:          64                  
+  Input Dimension:     1                     Output Dimension:    1                   
+  Input Normalization: z-score               Output Normalization: z-score             
+  Input Max Scale:     16.0                  Output Max Scale:    16.0                
+  Offset               None                
+
+The Specific Execution Process of S2Generator:
+-------------------------------------------------------------------------------
+ Index | Target                               | Time                | Results
+-------+--------------------------------------+---------------------+----------
+ 1     | Create the Symbolic Expression       | 2026-12-03 16:17:42 | success 
+ 2     | Generate Excitation Time Series 1    | 2026-12-03 16:17:42 | success 
+ 3     | Generate Response Time Series 1      | 2026-12-03 16:17:42 | success 
+-------------------------------------------------------------------------------
+
+The Generated Symbolic Expression: 
+(0.846 add ((0.265 mul sqrt((45.7 add (38.8 mul rand)))) add (62.8 mul sqrt((((-2.6 mul x_0) sub (90.4 mul tan((0.382 add (9.34 mul 1))))) add (-0.016 mul ((6.56 add (0.244 mul x_0)))**2))))))
+
+Running Time: 
+0.002
+Generation Config of The S2Generator:
+  Time Series Length:  256                   Max Trials:          64                  
+  Input Dimension:     4                     Output Dimension:    4                   
+  Input Normalization: z-score               Output Normalization: z-score             
+  Input Max Scale:     16.0                  Output Max Scale:    16.0                
+  Offset               None                
+
+The Specific Execution Process of S2Generator:
+-------------------------------------------------------------------------------
+ Index | Target                               | Time                | Results
+-------+--------------------------------------+---------------------+----------
+ 1     | Create the Symbolic Expression       | 2026-12-03 16:17:42 | success 
+ 2     | Generate Excitation Time Series 1    | 2026-12-03 16:17:42 | success 
+ 3     | Generate Response Time Series 1      | 2026-12-03 16:17:42 | failure 
+ 4     | Generate Excitation Time Series 2    | 2026-12-03 16:17:42 | success 
+ 5     | Generate Response Time Series 2      | 2026-12-03 16:17:42 | failure 
+ 6     | Generate Excitation Time Series 3    | 2026-12-03 16:17:42 | success 
+ 7     | Generate Response Time Series 3      | 2026-12-03 16:17:42 | success 
+-------------------------------------------------------------------------------
+
+The Generated Symbolic Expression: 
+(68.0 add (-0.125 mul x_3))
+(5.2 add ((78.6 mul sqrt((4.07 add (-0.763 mul x_2)))) add (0.027 mul ((((-4.88 mul x_0) sub ((7.85 mul x_1) add (57.1 mul inv((-0.52 add (-62.0 mul x_1)))))) mul ((34.9 mul x_3) add (4.22 mul x_2))) mul ((0.15 mul x_2) sub (-0.936 mul x_2))))))
+(-41.6 add ((6.77 mul x_2) add (((-7.37 mul (x_3 mul exp((-0.304 add (-19.0 mul x_3))))) sub (-8.95 mul x_3)) add (-9.56 mul sqrt(((8.23 mul sqrt((-0.96 add (16.3 mul -4)))) add (-0.07 mul x_1)))))))
+(-39.0 add (0.094 mul x_0))
+
+Running Time: 
+0.15316

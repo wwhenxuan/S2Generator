@@ -35,8 +35,8 @@ class LowPassFilter(object):
     """
     Zero-phase Butterworth low-pass filter with adaptive or manual cutoff.
 
-    Motivation
-    ----------
+    Why low-pass the simulator output
+    ---------------------------------
     Simulator pipelines excite a fitted dynamical system with white noise.
     The resulting samples often inherit broadband high-frequency roughness
     (especially Wiener-style AR filters). A fixed, overly low cutoff can erase
