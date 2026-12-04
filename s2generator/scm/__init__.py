@@ -2,7 +2,7 @@
 """
 Synthetic Multivariate Coupling (SCM) module for dataset construction.
 
-This module implements the dataset construction methods from three papers:
+This module implements the dataset construction methods from four papers:
 
 1. **Synthetic multivariate coupling pipeline** (TiRex-2, Podest et al., 2026)
    - Identity / pass-through coupling
@@ -32,9 +32,17 @@ This module implements the dataset construction methods from three papers:
    - Many-class target (quantile binning of a target node)
    - Post-processing (outliers, missing values, scale-shift)
 
+4. **TimEE VARX prior** (Küken et al., 2026)
+   - VARX / ARX recursion with sparse stationary coefficient matrices
+   - Structural variation: class-specific edge dropout on one shared graph,
+     driven by the same exogenous trajectories
+   - Signal variation: one shared VARX, class identity from the playback
+     speed of the exogenous signal
+   - Appendix C.2–C.3 augmentations (smoothing, spikes, nonlinear maps, mixup)
+
 The module provides both individual coupling mechanisms and unified pipeline
-interfaces (`CouplingPipeline`, `CaukerPipeline`, `SCMPriorPipeline`)
-for end-to-end dataset construction.
+interfaces (`CouplingPipeline`, `CaukerPipeline`, `SCMPriorPipeline`,
+`VARXPipeline`) for end-to-end dataset construction.
 
 References:
     - Podest, P., et al. (2026). TiRex-2: Generalizing TiRex to Multivariate
@@ -43,6 +51,9 @@ References:
       Models Can Be Pretrained on Synthetic Data Only. arXiv:2508.02879v3.
     - Prior Labs Team (2026). TabPFN-3: Technical Report.
       arXiv:2605.13986v2.
+    - Küken, J., Hoo, S. B., Mráz, M., Hutter, F., and Purucker, L. (2026).
+      TimEE: End-to-end Time Series Classification via In-Context Learning.
+      arXiv:2607.07500.
 
 Created on 2026/08/12
 @author: Ruizhe Wang
@@ -73,6 +84,9 @@ __all__ = [
     "CaukerPipeline",
     # SCM prior pipeline (TabPFN-3)
     "SCMPriorPipeline",
+    # TimEE VARX prior
+    "VARXPipeline",
+    "VARXSystem",
     # Unified interfaces
     "CouplingPipeline",
 ]
@@ -120,3 +134,6 @@ from s2generator.scm.cauker import CaukerPipeline
 
 # --- SCM prior pipeline (TabPFN-3) ---
 from s2generator.scm.scm_prior import SCMPriorPipeline
+
+# --- TimEE VARX prior (Küken et al., 2026) ---
+from s2generator.scm.varx import VARXPipeline, VARXSystem
