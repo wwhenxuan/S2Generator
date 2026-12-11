@@ -27,7 +27,6 @@ from typing import Any, Optional, Union
 import numpy as np
 from scipy import signal
 
-
 ArrayLike = Union[np.ndarray]
 
 

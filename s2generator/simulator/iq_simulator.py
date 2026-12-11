@@ -21,7 +21,6 @@ from s2generator.excitation.autoregressive_moving_average import (
     AutoregressiveMovingAverage,
 )
 
-
 ArrayLike = Union[np.ndarray, Sequence[float]]
 Mode = Literal["baseband", "analytic"]
 

@@ -9,7 +9,6 @@ from matplotlib.gridspec import GridSpec
 from numpy.fft import fft, fftfreq, fftshift
 from scipy.signal import hilbert
 
-
 _I_COLOR = "royalblue"
 _Q_COLOR = "darkorange"
 

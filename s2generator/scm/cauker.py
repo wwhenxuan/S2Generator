@@ -38,7 +38,6 @@ import numpy as np
 from ..utils.tools import adjacency_to_dag
 from ..utils.tools import discretize_labels, label_single, summarize_series
 
-
 # ===========================================================================
 # Kernel Bank K: 36 kernel variants
 # ===========================================================================

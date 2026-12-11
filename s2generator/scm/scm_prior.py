@@ -37,7 +37,6 @@ import numpy as np
 
 from ..utils.tools import adjacency_to_dag
 
-
 # ===========================================================================
 # DAG Generation Algorithms (TabPFN-3 Section 2.5, item 1)
 # ===========================================================================
