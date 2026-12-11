@@ -18,16 +18,16 @@ The Specific Execution Process of S2Generator:
 -------------------------------------------------------------------------------
  Index | Target                               | Time                | Results
 -------+--------------------------------------+---------------------+----------
- 1     | Create the Symbolic Expression       | 2026-12-03 16:48:45 | success 
- 2     | Generate Excitation Time Series 1    | 2026-12-03 16:48:45 | success 
- 3     | Generate Response Time Series 1      | 2026-12-03 16:48:45 | success 
+ 1     | Create the Symbolic Expression       | 2026-12-04 16:06:31 | success 
+ 2     | Generate Excitation Time Series 1    | 2026-12-04 16:06:31 | success 
+ 3     | Generate Response Time Series 1      | 2026-12-04 16:06:31 | success 
 -------------------------------------------------------------------------------
 
 The Generated Symbolic Expression: 
 (0.846 add ((0.265 mul sqrt((45.7 add (38.8 mul rand)))) add (62.8 mul sqrt((((-2.6 mul x_0) sub (90.4 mul tan((0.382 add (9.34 mul 1))))) add (-0.016 mul ((6.56 add (0.244 mul x_0)))**2))))))
 
 Running Time: 
-0.002
+0.00685
 Generation Config of The S2Generator:
   Time Series Length:  256                   Max Trials:          64                  
   Input Dimension:     4                     Output Dimension:    4                   
@@ -39,13 +39,13 @@ The Specific Execution Process of S2Generator:
 -------------------------------------------------------------------------------
  Index | Target                               | Time                | Results
 -------+--------------------------------------+---------------------+----------
- 1     | Create the Symbolic Expression       | 2026-12-03 16:48:45 | success 
- 2     | Generate Excitation Time Series 1    | 2026-12-03 16:48:45 | success 
- 3     | Generate Response Time Series 1      | 2026-12-03 16:48:45 | failure 
- 4     | Generate Excitation Time Series 2    | 2026-12-03 16:48:45 | success 
- 5     | Generate Response Time Series 2      | 2026-12-03 16:48:45 | failure 
- 6     | Generate Excitation Time Series 3    | 2026-12-03 16:48:45 | success 
- 7     | Generate Response Time Series 3      | 2026-12-03 16:48:45 | success 
+ 1     | Create the Symbolic Expression       | 2026-12-04 16:06:31 | success 
+ 2     | Generate Excitation Time Series 1    | 2026-12-04 16:06:31 | success 
+ 3     | Generate Response Time Series 1      | 2026-12-04 16:06:31 | failure 
+ 4     | Generate Excitation Time Series 2    | 2026-12-04 16:06:31 | success 
+ 5     | Generate Response Time Series 2      | 2026-12-04 16:06:31 | failure 
+ 6     | Generate Excitation Time Series 3    | 2026-12-04 16:06:32 | success 
+ 7     | Generate Response Time Series 3      | 2026-12-04 16:06:32 | success 
 -------------------------------------------------------------------------------
 
 The Generated Symbolic Expression: 
@@ -55,4 +55,4 @@ The Generated Symbolic Expression:
 (-39.0 add (0.094 mul x_0))
 
 Running Time: 
-0.15798
+0.3433
